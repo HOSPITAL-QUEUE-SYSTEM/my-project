@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4 text-white">
+
+    <h2 class="text-center mb-4">Staff Queue Dashboard</h2>
+
+    <!-- 🔢 STATS -->
+    <div class="row text-center mb-4">
+        <div class="col-md-3">
+            <div class="card bg-warning text-dark p-3 shadow">
+                <h6>Waiting</h6>
+                <h3>{{ waiting_patients }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-info text-dark p-3 shadow">
+                <h6>In Progress</h6>
+                <h3>{{ in_progress_patients }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-success p-3 shadow">
+                <h6>Completed</h6>
+                <h3>{{ completed_today }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card bg-primary p-3 shadow">
+                <h6>Assigned</h6>
+                <h3>{{ my_assigned }}</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📋 QUEUE -->
+    <div class="card bg-dark p-4 shadow">
+        <h4 class="mb-3">Live Queue</h4>
+
+        <table class="table table-dark table-hover text-center">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Token</th>
+                    <th>Name</th>
+                    <th>Symptoms</th>
+                    <th>Doctor</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+{% for patient, queue, doctor in queue_entries %}
+
+<tr>
+
+    <!-- 1. Serial Number -->
+    <td>{{ loop.index }}</td>
+
+    <!-- 2. Token -->
+    <td>{{ patient.token }}</td>
+
+    <!-- 3. Name -->
+    <td>{{ patient.name }}</td>
+
+    <!-- 4. Symptoms -->
+    <td>
+    {{ patient.symptoms if patient.symptoms else "Not specified" }}
+</td>
+
+    <!-- 5. Doctor Dropdown -->
+    <td>
+        <select 
+            onchange="assignDoctor('{{ queue.id }}', this.value)" 
+            class="form-select form-select-sm">
+
+            <option value="">Select</option>
+
+            {% for doc in available_doctors %}
+                <option value="{{ doc.id }}"
+                    {% if doctor and doctor.id == doc.id %}selected{% endif %}>
+                    {{ doc.name }}
+                </option>
+            {% endfor %}
+
+        </select>
+    </td>
+
+    <!-- 6. Actions -->
+    <td>
+        <button onclick="callPatient('{{ queue.id }}')" 
+                class="btn btn-info btn-sm">
+            Call
+        </button>
+
+        <button onclick="completePatient('{{ queue.id }}')" 
+                class="btn btn-success btn-sm">
+            Done
+        </button>
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+        </table>
+    </div>
+
+</div>   <!-- ✅ CLOSE MAIN DIV HERE -->
+{% endblock %}
+
+<!-- ✅ SCRIPT OUTSIDE CONTENT -->
+{% block scripts %}
+<script>
+
+function assignDoctor(queueId, doctorId) {
+    fetch('/staff/api/assign-patient', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ queue_id: queueId, doctor_id: doctorId })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+    });
+}
+
+function callPatient(queueId) {
+    fetch('/staff/api/call-patient', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ queue_id: queueId })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        location.reload();
+    });
+}
+
+function completePatient(queueId) {
+    fetch('/staff/api/complete-patient', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ queue_id: queueId })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+        location.reload();
+    });
+}
+
+setInterval(() => {
+    location.reload();
+}, 10000);
+
+</script>
+{% endblock %}

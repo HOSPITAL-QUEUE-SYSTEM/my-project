@@ -1,0 +1,58 @@
+<html>
+<head>
+    <title>Queue</title>
+</head>
+
+<body>
+
+<h2>Live Patient Queue</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Priority</th>
+            <th>Level</th>
+            <th>Position</th>
+            <th>Wait Time</th>
+        </tr>
+    </thead>
+
+    <tbody id="queue-body"></tbody>
+</table>
+
+
+<!-- ✅ PASTE SCRIPT HERE -->
+<script>
+async function loadQueue() {
+    try {
+        const response = await fetch("/api/queue");
+        const data = await response.json();
+
+        let html = "";
+
+        data.forEach(patient => {
+            html += `
+                <tr>
+                    <td>${patient.name}</td>
+                    <td>${patient.priority}</td>
+                    <td>${patient.level}</td>
+                    <td>${patient.position}</td>
+                    <td>${patient.wait_time} min</td>
+                </tr>
+            `;
+        });
+
+        document.getElementById("queue-body").innerHTML = html;
+
+    } catch (error) {
+        console.error("Error loading queue:", error);
+    }
+}
+
+setInterval(loadQueue, 3000);
+loadQueue();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Register - Hospital Queue System{% endblock %}
+
+{% block content %}
+<body>
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="glass-card p-0">
+                <div class="card-header text-white text-center py-4" style="background: var(--primary-gradient);">
+                    <h2 class="mb-1"><i class="fas fa-hospital-user"></i> Hospital Queue</h2>
+                    <p class="mb-0 opacity-75">Create your account</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <form method="POST" action="{{ url_for('auth.register') }}">
+                        <div class="mb-3">
+                            <label for="name" class="form-label"><i class="fas fa-user me-2"></i>Full Name</label>
+                            <input type="text" class="form-control rounded-3" id="name" name="name" placeholder="Enter full name" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label"><i class="fas fa-envelope me-2"></i>Email</label>
+                            <input type="email" class="form-control rounded-3" id="email" name="email" placeholder="Enter email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label"><i class="fas fa-lock me-2"></i>Password</label>
+                            <input type="password" class="form-control rounded-3" id="password" name="password" placeholder="Create password" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="confirm_password" class="form-label"><i class="fas fa-lock me-2"></i>Confirm Password</label>
+                            <input type="password" class="form-control rounded-3" id="confirm_password" name="confirm_password" placeholder="Confirm password" required>
+                        </div>
+                        <div class="glass-card p-4 mb-4">
+                            <h6 class="mb-3 text-white-50"><i class="fas fa-user-tag me-2"></i>Select Role</h6>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="role" id="roleAdmin" value="admin" checked>
+                                <label class="form-check-label fw-medium" for="roleAdmin">Administrator</label>
+                            </div>
+                            <div class="form-check mt-2">
+                                <input class="form-check-input" type="radio" name="role" id="roleStaff" value="staff">
+                                <label class="form-check-label fw-medium" for="roleStaff">Staff Member</label>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 rounded-3"><i class="fas fa-user-plus me-2"></i>Register</button>
+                    </form>
+                    <div class="text-center mt-4">
+                        <small class="text-white-50">Already have an account? <a href="{{ url_for('auth.login') }}" class="text-white">Login</a></small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

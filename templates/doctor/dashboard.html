@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4 text-white">
+
+    <h2 class="text-center mb-4">Doctor Dashboard</h2>
+
+    <div class="card bg-dark p-4">
+        <h4>Assigned Patients</h4>
+
+        <table class="table table-dark table-striped mt-3">
+            <thead>
+                <tr>
+                    <th>Token</th>
+                    <th>Name</th>
+                    <th>Symptoms</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for patient, queue in queue_entries %}
+                <tr>
+                    <td>{{ patient.token }}</td>
+                    <td>{{ patient.name }}</td>
+                    <td>{{ patient.symptoms }}</td>
+                    <td>{{ queue.status }}</td>
+                    <td>
+    {% if queue.status == 'assigned' %}
+    <button class="btn btn-primary btn-sm" data-id="{{ queue.id }}" onclick="startTreatment(this)">Start</button>
+    {% endif %}
+
+    {% if queue.status == 'in_progress' %}
+    <button class="btn btn-success btn-sm" data-id="{{ queue.id }}" onclick="completeTreatment(this)">Complete</button>
+    {% endif %}
+</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center">No patients assigned</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+function startTreatment(btn){
+    const id = btn.getAttribute("data-id");
+
+    fetch(`/doctor/start/${id}`, { method: "POST" })
+    .then(res => res.json())
+    .then(() => location.reload());
+}
+
+function completeTreatment(btn){
+    const id = btn.getAttribute("data-id");
+
+    fetch(`/doctor/complete/${id}`, { method: "POST" })
+    .then(res => res.json())
+    .then(() => location.reload());
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}FAQ{% endblock %}
+
+{% block content %}
+<div class="container text-white mt-4">
+    <h2 class="mb-4">Frequently Asked Questions (FAQ)</h2>
+
+    <p><strong>Q: How are patients prioritized?</strong></p>
+    <p>A: Patients are prioritized based on symptoms, age, and severity using a calculated priority score.</p>
+
+    <p><strong>Q: Who can register patients?</strong></p>
+    <p>A: Only staff members (triage nurses) are allowed to register patients into the system.</p>
+
+    <p><strong>Q: What is the role of the admin?</strong></p>
+    <p>A: The admin manages doctors, monitors the queue, and views system statistics.</p>
+
+    <p><strong>Q: How is waiting time estimated?</strong></p>
+    <p>A: Waiting time is estimated based on queue position, doctor availability, and patient priority.</p>
+
+    <p><strong>Q: Can a doctor be assigned manually?</strong></p>
+    <p>A: Yes, admins can assign doctors manually to patients if needed.</p>
+
+    <p><strong>Q: What happens when a patient is treated?</strong></p>
+    <p>A: The patient status is updated to "completed" and removed from the active queue.</p>
+
+    <p><strong>Q: Can patient details be updated?</strong></p>
+    <p>A: Yes, staff can update patient details if required before treatment.</p>
+
+    <p><strong>Q: Is the system real-time?</strong></p>
+    <p>A: Yes, the queue updates dynamically to reflect real-time changes in patient status.</p>
+
+    <p><strong>Q: What technologies are used in this system?</strong></p>
+    <p>A: The system is built using Flask (backend), HTML/CSS/Bootstrap (frontend), and a database for storage.</p>
+
+    <p><strong>Q: How does this system improve hospital efficiency?</strong></p>
+    <p>A: It reduces waiting time, ensures fair prioritization, and helps doctors manage patients more effectively.</p>
+
+</div>
+{% endblock %}

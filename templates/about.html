@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}About Hospital Queue System{% endblock %}
+
+{% block content %}
+<div class="row">
+        <div class="col-lg-10 col-xl-8 mx-auto">
+            <div class="glass-card mb-4 p-0">
+                <div class="card-header text-white text-center py-4" style="background: var(--primary-gradient);">
+                    <h2 class="mb-1"><i class="fas fa-hospital-user"></i> About</h2>
+                    <p class="opacity-75 mb-0">Hospital Queue Optimization System</p>
+                </div>
+            <div class="card-body">
+                <p>Our Hospital Queue Optimization System is designed to streamline patient flow, reduce waiting times, and improve overall healthcare delivery efficiency. By implementing intelligent prioritization algorithms and real-time queue management, we help hospitals provide better care to patients who need it most.</p>
+
+                <h3>Key Features:</h3>
+                <ul>
+                    <li><i class="fas fa-tags me-2"></i>Smart Patient Prioritization - Automatically assigns priority based on symptoms, age, and waiting time</li>
+                    <li><i class="fas fa-user-md me-2"></i>Doctor Management - Track doctor availability and specializations</li>
+                    <li><i class="fas fa-list-ol me-2"></i>Real-time Queue Monitoring - Live updates on patient status and wait times</li>
+                    <li><i class="fas fa-chart-bar me-2"></i>Analytics & Reporting - Comprehensive dashboard with key metrics</li>
+                    <li><i class="fas fa-shield-alt me-2"></i>Secure Authentication - Role-based access control for admin and staff</li>
+                </ul>
+
+                <h3>How It Works:</h3>
+                <ol>
+                    <li>Patients register with their symptoms and basic information</li>
+                    <li>Our AI-powered system calculates a priority score based on medical urgency</li>
+                    <li>Patients are placed in the queue according to their priority level</li>
+                    <li>Medical staff can view the queue, assign doctors, and track patient progress</li>
+                    <li>The system continuously updates wait times and provides real-time notifications</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-heartbeat"></i> Our Mission</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>To revolutionize hospital queue management through innovative technology, ensuring that every patient receives timely and appropriate care based on their medical needs.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h3><i class="fas fa-users"></i> Who We Serve</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Our system is designed for hospitals, clinics, and healthcare facilities of all sizes seeking to optimize patient flow, reduce congestion, and improve patient satisfaction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

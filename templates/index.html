@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+
+{% block title %}Hospital Queue System - Home{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+ <section class="hero text-center text-white py-5">
+  <div class="hero-content">   <!-- ✅ ADD THIS WRAPPER -->
+
+    <h1 class="display-4 fw-bold">Smart Hospital Queue Management</h1>
+
+    <p class="lead">
+      Reduce waiting time, prioritize emergencies, and improve patient experience
+    </p>
+
+    <a href="{{ url_for('auth.register') }}" class="btn btn-light mt-3">
+      Register 
+    </a>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="featuresSection" class="py-5">
+  <h2 class="text-center text-white mb-5">Key Features</h2>
+  <div class="row g-4">
+
+    <div class="col-md-4">
+      <div class="glass-card p-4 text-center">
+        <i class="fas fa-user-plus fa-2x mb-3"></i>
+        <h5>Easy Registration</h5>
+        <p>Quickly register patients with basic details</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="glass-card p-4 text-center">
+        <i class="fas fa-bolt fa-2x mb-3"></i>
+        <h5>Priority Queue</h5>
+        <p>Emergency patients are handled first automatically</p>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="glass-card p-4 text-center">
+        <i class="fas fa-clock fa-2x mb-3"></i>
+        <h5>Live Wait Time</h5>
+        <p>Real-time waiting time updates</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="features">
+    <div class="container">
+
+        <h2 class="features-title">
+            Why <span>Healthcare Staff</span> Will Love MedQueue
+        </h2>
+
+        <p class="features-subtext">
+            For nurses and staff on the frontlines of patient care, long wait times and inefficient queue management can create a stressful and frustrating work environment. MedQueue steps in as a game-changer, offering a suite of features that empowers staff and improves their daily experience.
+        </p>
+
+        <div class="features-grid">
+
+            <div class="feature-card">
+                <h3>Reduced Stress and Workload</h3>
+                <p>
+                    By streamlining patient flow and minimizing wait times, QueueHub alleviates the pressure on nurses and staff. They can focus on delivering high-quality care rather than managing queues.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Improved Patient Interactions</h3>
+                <p>
+                    Shorter wait times and a more relaxed atmosphere lead to better patient interactions. Staff can build stronger relationships and improve satisfaction.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Enhanced Communication and Collaboration</h3>
+                <p>
+                    Real-time updates and analytics help staff coordinate efficiently, anticipate patient needs, and deliver better care.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- STATS SECTION -->
+<section class="stats-section py-5">
+  <div class="container text-center text-white">
+
+    <div class="row g-4">
+
+      <div class="col-md-3">
+        <div class="stat-box">
+          <div class="stat-icon">
+            <i class="fas fa-clock"></i>
+          </div>
+          <h2 id="wait">80%</h2>
+          <p>Less Wait Times</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="stat-box">
+          <div class="stat-icon">
+            <i class="fas fa-smile"></i>
+          </div>
+          <h2 id="satisfaction">70%</h2>
+          <p>Increased Patient Satisfaction</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="stat-box">
+          <div class="stat-icon">
+            <i class="fas fa-tools"></i>
+          </div>
+          <h2 id="featuresCount">15+</h2>
+          <p>Core Features</p>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="stat-box">
+          <div class="stat-icon">
+            <i class="fas fa-hand-holding-usd"></i>
+          </div>
+          <h2 id="cost">30%</h2>
+          <p>Cost Savings on traditional Methods</p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadQueue() {
+    const tableBody = document.getElementById('queueTable');
+    try {
+        const response = await fetch('/api/queue');
+        const queue = await response.json();
+        let html = '';
+        queue.forEach((patient, index) => {
+            const priorityBadge = getPriorityBadge(patient.priority);
+            const waitTime = calculateWaitTime(patient.wait_start);
+            html += `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td><strong>${patient.token}</strong></td>
+                    <td>${patient.name}</td>
+                    <td><span class="badge ${priorityBadge.class}">${priorityBadge.text}</span></td>
+                    <td>${waitTime}</td>
+                    <td>${index === 0 ? '<span class="badge bg-warning">Next</span>' : ''}</td>
+                </tr>
+            `;
+        });
+        if (queue.length === 0) html = '<tr><td colspan="6" class="text-center">No patients</td></tr>';
+        tableBody.innerHTML = html;
+    } catch {
+        tableBody.innerHTML = '<tr><td colspan="6" class="text-danger text-center">Error</td></tr>';
+    }
+}
+
+async function callNextPatient() {
+    const btn = document.getElementById('callNextBtn');
+    btn.disabled = true;
+    try {
+        const response = await fetch('/api/call_next', { method: 'POST' });
+        if (response.ok) {
+            loadQueue();
+            loadRecentActivity();
+        }
+    } catch {}
+    btn.disabled = false;
+}
+
+async function loadRecentActivity() {
+    const container = document.getElementById('recentActivity');
+    container.innerHTML = `Recent activity updates here`;
+}
+
+function getPriorityBadge(priority) {
+    if (priority > 8) return { class: 'bg-danger', text: 'Emergency' };
+    if (priority > 5) return { class: 'bg-warning', text: 'High' };
+    return { class: 'bg-info', text: 'Normal' };
+}
+
+function calculateWaitTime(startTime) {
+    const now = new Date();
+    const start = new Date(startTime);
+    const diff = Math.floor((now - start) / 60000);
+    return `${diff} min`;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadQueue();
+    loadRecentActivity();
+    setInterval(loadQueue, 10000);
+});
+</script>
+
+<script>
+async function loadStats() {
+    try {
+        const res = await fetch('/api/stats');
+        const data = await res.json();
+
+        document.getElementById("wait").innerText = data.wait + "%";
+        document.getElementById("satisfaction").innerText = data.satisfaction + "%";
+        document.getElementById("featuresCount").innerText = data.features + "+";
+        document.getElementById("cost").innerText = data.cost + "%";
+
+    } catch (error) {
+        console.log("Stats error", error);
+    }
+}
+
+// load once
+document.addEventListener("DOMContentLoaded", loadStats);
+
+// auto refresh every 10 sec
+setInterval(loadStats, 10000);
+</script>
+{% endblock %}

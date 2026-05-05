@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="container mt-4 text-white">
+
+    <h2 class="text-center mb-4">Admin Dashboard</h2>
+
+    <!-- ================= ACTION BUTTONS ================= -->
+    <div class="d-flex justify-content-center gap-3 mb-4 flex-wrap">
+
+        <a href="{{ url_for('main.register_patient') }}" class="btn btn-primary">
+            <i class="fas fa-user-plus me-1"></i> Add Patient
+        </a>
+
+        <a href="{{ url_for('admin.add_doctor') }}" class="btn btn-primary">
+            <i class="fas fa-user-md me-1"></i> Add Doctor
+        </a>
+
+        <a href="{{ url_for('admin.add_nurse') }}" class="btn btn-primary">
+            <i class="fas fa-user-nurse me-1"></i> Add Nurse
+        </a>
+
+    </div>
+
+    <!-- ================= STATS ================= -->
+    <div class="row text-center mb-4">
+
+        <div class="col-md-3">
+            <div class="glass-card p-3">
+                <h6>Total Patients</h6>
+                <h3>{{ total_patients }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="glass-card p-3">
+                <h6>Total Doctors</h6>
+                <h3>{{ total_doctors }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="glass-card p-3">
+                <h6>Available Doctors</h6>
+                <h3>{{ available_doctors }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="glass-card p-3">
+                <h6>Waiting Patients</h6>
+                <h3>{{ waiting_patients }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row text-center mb-4">
+
+        <div class="col-md-4">
+            <div class="glass-card p-3">
+                <h6>In Progress</h6>
+                <h3>{{ in_progress_patients }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="glass-card p-3">
+                <h6>Completed Today</h6>
+                <h3>{{ completed_today }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="glass-card p-3">
+                <h6>Queue Stats</h6>
+                <p>
+                    Waiting: {{ queue_stats.get('waiting', 0) }} <br>
+                    Assigned: {{ queue_stats.get('assigned', 0) }} <br>
+                    In Progress: {{ queue_stats.get('in_progress', 0) }}
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ================= RECENT PATIENTS ================= -->
+    <div class="glass-card p-4">
+        <h4 class="mb-3">Recent Patients</h4>
+
+        <div class="table-responsive">
+            <table class="table table-dark table-striped">
+                <thead>
+                    <tr>
+                        <th>Token</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Symptoms</th>
+                        <th>Status</th>
+                        <th>Priority</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for patient in recent_patients %}
+                    <tr>
+                        <td>{{ patient.token }}</td>
+                        <td>{{ patient.name }}</td>
+                        <td>{{ patient.age }}</td>
+                        <td>{{ patient.symptoms }}</td>
+                        <td>
+                            <span class="badge bg-info">
+                                {{ patient.status }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge bg-warning text-dark">
+                                {{ "%.1f"|format(patient.priority_score) }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center">No recent patients</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

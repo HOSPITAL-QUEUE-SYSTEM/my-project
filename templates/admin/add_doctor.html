@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Add Doctor{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-6">
+        <div class="glass-card p-0">
+
+            <!-- Header -->
+            <div class="card-header text-white text-center py-4" 
+                 style="background: var(--primary-gradient);">
+                 
+                <h2 class="mb-1">
+                    <i class="fas fa-user-md me-2"></i>
+                    Add New Doctor
+                </h2>
+                <p class="opacity-75 mb-0">
+                    Add doctor to the hospital system
+                </p>
+            </div>
+
+            <!-- Body -->
+            <div class="card-body p-4">
+                <form method="POST" action="{{ url_for('admin.add_doctor') }}">
+
+                    <div class="mb-3">
+                        <label class="form-label">Doctor Name</label>
+                        <input type="text" name="name" 
+                               class="form-control" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Specialization</label>
+                        <input type="text" name="specialization" 
+                               class="form-control" required>
+                    </div>
+
+        <div class="mb-3">
+            <label>Availability</label>
+            <select name="availability" class="form-control">
+                <option value="available">Available</option>
+                <option value="busy">Busy</option>
+            </select>
+        </div>
+        <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" name="email" class="form-control" required>
+            </div>
+
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">
+            Add Doctor
+        </button>
+
+    </form>
+
+</div>
+{% endblock %}

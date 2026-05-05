@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Hospital Queue System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-8">
+        <div class="glass-card p-0">
+            <div class="card-header text-white text-center py-4" style="background: var(--primary-gradient);">
+                <h2 class="mb-1"><i class="fas fa-headset me-2"></i>Contact Us</h2>
+                <p class="opacity-75 mb-0">Get in touch with our team</p>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('main.contact') }}">
+                    <div class="mb-3">
+                        <label for="name" class="form-label"><i class="fas fa-user me-2"></i>Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label"><i class="fas fa-envelope me-2"></i>Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="subject" class="form-label"><i class="fas fa-tag me-2"></i>Subject</label>
+                        <input type="text" class="form-control" id="subject" name="subject" placeholder="Enter subject" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="message" class="form-label"><i class="fas fa-comment me-2"></i>Message</label>
+                        <textarea class="form-control" id="message" name="message" rows="5" placeholder="Enter your message" required></textarea>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane me-2"></i>Send Message</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="mt-4">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5><i class="fas fa-phone me-2"></i> Phone Support</h5>
+                            <p class="card-text">+1 (555) 123-4567</p>
+                            <p class="text-muted small">Available 24/7 for emergencies</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5><i class="fas fa-envelope me-2"></i> Email Support</h5>
+                            <p class="card-text">support@hospitalqueue.com</p>
+                            <p class="text-muted small">Response within 24 hours</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card text-center">
+                        <div class="card-body">
+                            <h5><i class="fas fa-map-marker-alt me-2"></i> Office Location</h5>
+                            <p class="card-text">123 Healthcare Ave, Medical District</p>
+                            <p class="text-muted small">Mon-Fri: 9AM-5PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
